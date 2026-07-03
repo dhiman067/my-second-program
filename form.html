@@ -21,23 +21,24 @@
     </ul>
     </section>
     <h1>Participant Information</h1>
-    <form>
+    <form id="registrationForm" onsubmit="handleFormSubmit(event)">
         <label for="name">Full Name</label>
-        <input type="text">
+        <input type="text" id="name" name="name" required>
         <label>Date Of Birth</label>
-        <input type="date" placeholder="mm/dd/yyyy">
+        <input type="date" id="dob" name="dob" placeholder="mm/dd/yyyy" required>
         <br>
         <div style="margin-top: 10px">
             <label for="Gender">Gender</label>
-        <select>
+        <select id="gender" name="gender" required>
+            <option value="">-- Select Gender --</option>
             <option value="male">Male</option>
             <option value="female">Female</option>
             <option value="other">Other</option>
         </select>
         <label for="phone number">Phone Number</label>
-        <input type="tel" id="phone number" name="phone number" placeholder="123-456-7890">
+        <input type="tel" id="phone number" name="phone number" placeholder="123-456-7890" required>
         <label for="email">Email</label>
-        <input type="email" id="email" name="email" placeholder="example1234@email.com">
+        <input type="email" id="email" name="email" placeholder="example1234@email.com" required>
         </div>
         <p>
             Where did you hear about this event?
@@ -45,7 +46,8 @@
         <strong>
         <section style="line-height: 2;">
             <label for="Social Media">Social Media</label>
-        <select name="Social Media">
+        <select name="Social Media" id="source" required>
+            <option value="">-- Select Source --</option>
             <option value="Facebook">Facebook</option>
             <option value="Instagram">Instagram</option>
             <option value="twitter">Twitter</option>
@@ -53,7 +55,7 @@
             <option value="Youtube">Youtube</option>
         </select>
         <br>
-        <input type="radio" id="friend" name="referral" value="friend">
+        <input type="radio" id="friend" name="referral" value="friend" required>
         <label for="friend">Friend</label>
         <br>
         <input type="radio" id="advertisement" name="referral" value="advertisement">
@@ -69,17 +71,39 @@
 
         <section>
             <label><strong>Number of tickets:</strong></label>
-            <input type="number" min="1" value="1">
+            <input type="number" id="tickets" name="tickets" min="1" value="1" required>
             <label style="margin-left: 20px;"><strong>Payment Method:</strong></label>
-            <input type="radio" name="payment">
+            <input type="radio" name="payment" value="credit" required>
             <label>Credit Card</label>
-            <input type="radio" name="payment">
+            <input type="radio" name="payment" value="debit">
             <label>Debit Card</label>
-            <input type="radio" name="payment">
+            <input type="radio" name="payment" value="paypal">
             <label>PayPal</label>
-            <input type="radio" name="payment">
+            <input type="radio" name="payment" value="bikash">
             <label>Bikash</label>
         </section>
         <section style="text-align: center; margin-top: 20px;">
-            <button><a href="config.html">Proceed to Payment</a></button>
+            <button type="submit">Proceed to Payment</button>
         </section>
+    </form>
+</body>
+
+</html>
+
+<script>
+function handleFormSubmit(event) {
+    const form = document.getElementById('registrationForm');
+    
+    // Check if form is valid
+    if (form.checkValidity() === false) {
+        event.preventDefault();
+        event.stopPropagation();
+        alert('Please fill out all required fields before proceeding.');
+        return false;
+    }
+    
+    // If form is valid, navigate to payment page
+    event.preventDefault();
+    window.location.href = 'config.html';
+}
+</script>
